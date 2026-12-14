@@ -75,12 +75,14 @@ export function rasterizeCircle(points, centerX, centerY, radius) {
 }
 
 function solveLinearSystem(matrix) {
+  const matrixScale = Math.max(...matrix.slice(0, 3).flatMap(row => row.slice(0, 3).map(Math.abs)));
+  const pivotThreshold = PIVOT_TOLERANCE * Math.max(1, matrixScale);
   for (let column = 0; column < 3; column += 1) {
     let pivot = column;
     for (let row = column + 1; row < 3; row += 1) {
       if (Math.abs(matrix[row][column]) > Math.abs(matrix[pivot][column])) pivot = row;
     }
-    if (Math.abs(matrix[pivot][column]) < PIVOT_TOLERANCE) return null;
+    if (Math.abs(matrix[pivot][column]) < pivotThreshold) return null;
     [matrix[column], matrix[pivot]] = [matrix[pivot], matrix[column]];
 
     const divisor = matrix[column][column];

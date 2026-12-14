@@ -57,6 +57,9 @@ test("fit rejects insufficient, duplicate, collinear, and non-finite input", () 
     { x: 0, y: 0 }, { x: 1, y: 1 }, { x: 2, y: 2 }, { x: 3, y: 3 },
   ]).valid, false);
   assert.equal(fitCircle([
+    { x: 0, y: 0 }, { x: 1, y: 1e-7 }, { x: 2, y: -1e-7 }, { x: 3, y: 0 },
+  ]).valid, false);
+  assert.equal(fitCircle([
     { x: 1, y: 1 }, { x: 1, y: 1 }, { x: 1, y: 1 }, { x: 1, y: 1 },
   ]).valid, false);
   assert.equal(fitCircle([
