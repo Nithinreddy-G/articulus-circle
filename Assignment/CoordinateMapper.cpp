@@ -1,5 +1,7 @@
 #include "CoordinateMapper.h"
 
+const double CoordinateMapper::LogicalSize = 400.0;
+
 double CoordinateMapper::mouseToLogicalX(int mouseX, int viewportX, unsigned int viewportWidth) {
     if (viewportWidth == 0)
         return 0.0;

@@ -4,12 +4,12 @@
 
 - Workspace: `C:\Users\user\OneDrive\Desktop\Articulus`
 - Operating system: Windows
-- Visual Studio C++ toolchain: not found in the available shell PATH
-- `msbuild.exe`, `cl.exe`, and LLVM `clang++`/`clang-cl`: not detected
+- Visual Studio: Visual Studio 18 Community, MSBuild 18.13.1, MSVC 14.52
+- Windows SDK: not installed; `WindowsSDKDir` is undefined and no Windows Kits include directory is present
 - GLUT starter dependencies: copied with the project
 - Node.js: available
 
-The implementation and source structure were inspected, but the environment could not execute a Visual Studio build or launch the GLUT windows. No build success or runtime pass is claimed.
+The native Debug|Win32 build was attempted using the installed compiler toolset override `/p:PlatformToolset=v145`. The compiler starts, but the build is blocked because the Windows SDK/UCRT headers are missing (`ctype.h` and `math.h` cannot be found). This install is not yet sufficient to produce or launch the native application. The Windows SDK installer attempt was cancelled by the installer (exit code `0x80070642`); no SDK was installed. No native build success or runtime pass is claimed.
 The browser demo is live at https://nithinreddy-g.github.io/articulus-circle/ and https://web-gamma-lovat-23.vercel.app/. Both pages were exercised in the integrated browser. Source: https://github.com/Nithinreddy-G/articulus-circle.
 
 ## Source/build verification
@@ -17,7 +17,8 @@ The browser demo is live at https://nithinreddy-g.github.io/articulus-circle/ an
 | Check | Result | Notes |
 |---|---|---|
 | Starter project copied into workspace | Passed | Solution and project remain in `Articulus` |
-| `Assignment.sln` and `.vcxproj` include new files | Passed, source-level | Project entries updated; Visual Studio build not executed |
+| `Assignment.sln` and `.vcxproj` include new files | Passed, source-level | Project entries updated; native build blocked by missing SDK |
+| Native Debug|Win32 build | Blocked | Visual Studio 18/MSVC 14.52 found; missing Windows SDK/UCRT headers |
 | Motion callback forwarding | Implemented | `glutMotionFunc` and `onMouseMotion` added |
 | Coordinate mapper and grid model | Implemented | Fixed 400 logical canvas; 400 grid points |
 | Rasterizer and fitter separation | Implemented | Focused source/header modules |
@@ -57,10 +58,10 @@ The browser demo is live at https://nithinreddy-g.github.io/articulus-circle/ an
 
 ## Recommended Visual Studio verification command
 
-From a Visual Studio Developer Command Prompt:
+After installing the Windows 10/11 SDK and C++ desktop components in Visual Studio Installer, run from a Visual Studio Developer Command Prompt:
 
 ```bat
-msbuild Assignment.sln /t:Build /p:Configuration=Debug /p:Platform=Win32
+msbuild Assignment.sln /t:Build /p:Configuration=Debug /p:Platform=Win32 /p:PlatformToolset=v145
 ```
 
 Then launch each executable mode from the project output directory.

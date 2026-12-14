@@ -15,6 +15,7 @@ The repository also includes a dependency-free browser version of both problems 
 
 - Windows
 - Visual Studio 2013 or a newer Visual Studio installation with C++ desktop tools
+- A Windows 10/11 SDK and UCRT headers installed through Visual Studio Installer
 - Win32 configuration
 - The supplied `glut32.dll`, `glut32.lib`, and `glut.h`
 
