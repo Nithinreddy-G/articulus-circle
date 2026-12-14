@@ -97,7 +97,7 @@ Run its geometry tests from the project root with:
 npm --prefix web test
 ```
 
-GitHub Actions runs the same test command before deploying changes to `web/`.
+The deployed site is served from the repository's `gh-pages` branch. Run the tests before publishing updated `web/` files.
 
 ## Non-Windows platforms
 
