@@ -10,7 +10,7 @@
 - Node.js: available
 
 The implementation and source structure were inspected, but the environment could not execute a Visual Studio build or launch the GLUT windows. No build success or runtime pass is claimed.
-The browser demo is live at https://nithinreddy-g.github.io/articulus-circle/ and was exercised in the integrated browser. Source: https://github.com/Nithinreddy-G/articulus-circle.
+The browser demo is live at https://nithinreddy-g.github.io/articulus-circle/ and https://web-gamma-lovat-23.vercel.app/. Both pages were exercised in the integrated browser. Source: https://github.com/Nithinreddy-G/articulus-circle.
 
 ## Source/build verification
 
@@ -89,5 +89,6 @@ These are geometry unit tests, not a substitute for native GUI or hosted-browser
 | Select four points and press lowercase `g` | Passed | Status displayed `Valid least-squares circle.` |
 | Clear fit and reject empty-space click | Passed | `C` cleared selection; an empty click did not select a point |
 | Resize browser to a narrow viewport and select | Passed | At 390 px viewport width, grid-point selection and empty-space rejection remained aligned |
+| Vercel deployment | Passed | Production deployment reports READY; public page returns HTTP 200 and displays the interactive app |
 
 Screenshots of the hosted browser results were captured during verification. Native Visual Studio screenshots remain unavailable because the C++ project could not be built/launched in this environment.

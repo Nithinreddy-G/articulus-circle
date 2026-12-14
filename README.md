@@ -9,7 +9,7 @@ This Visual Studio C++/OpenGL/GLUT project implements the two mandatory Articulu
 
 The optional ellipse implementation is not included.
 
-The repository also includes a dependency-free browser version of both problems in `web/`. Browse the [public GitHub repository](https://github.com/Nithinreddy-G/articulus-circle) or open the live [Articulus Circle Geometry Lab](https://nithinreddy-g.github.io/articulus-circle/).
+The repository also includes a dependency-free browser version of both problems in `web/`. Browse the [public GitHub repository](https://github.com/Nithinreddy-G/articulus-circle), the live [Vercel deployment](https://web-gamma-lovat-23.vercel.app/), or the [GitHub Pages deployment](https://nithinreddy-g.github.io/articulus-circle/).
 
 ## Requirements
 
@@ -89,7 +89,7 @@ The minimum geometry condition is a non-degenerate set spanning both axes; the i
 
 ## Browser demo and automated tests
 
-The no-dependency browser version is deployed with GitHub Pages at [nithinreddy-g.github.io/articulus-circle](https://nithinreddy-g.github.io/articulus-circle/). Choose either mode using the tabs; rasterization uses click-drag and best-fit uses point clicks with `G`/`C` controls. The static site has no server-side service or external runtime dependency.
+The no-dependency browser version is deployed at [web-gamma-lovat-23.vercel.app](https://web-gamma-lovat-23.vercel.app/) and [nithinreddy-g.github.io/articulus-circle](https://nithinreddy-g.github.io/articulus-circle/). The Vercel project is connected to this GitHub repository and uses `web/` as its root directory. Choose either mode using the tabs; rasterization uses click-drag and best-fit uses point clicks with `G`/`C` controls. The static site has no server-side service or external runtime dependency.
 
 Run its geometry tests from the project root with:
 
