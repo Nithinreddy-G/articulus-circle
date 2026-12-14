@@ -1,0 +1,8 @@
+{
+  "name": "articulus-circle-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test geometry.test.js"
+  }
+}

@@ -1,0 +1,79 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #e7eaf0;
+  background: #10141d;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --muted: #8c94a3;
+  --line: #272e3a;
+  --blue: #66a5ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(ellipse at 50% 22%, rgba(35, 57, 91, .21), transparent 48%),
+    #10141d;
+}
+
+button, a { font: inherit; }
+a { color: inherit; text-decoration: none; }
+
+.shell { max-width: 1050px; padding: 0 32px; margin: auto; }
+.topbar { height: 78px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.07); }
+.brand { display: flex; align-items: center; gap: 10px; font-family: "Segoe UI", Arial, sans-serif; font-weight: 800; letter-spacing: -.04em; font-size: 19px; }
+.brand-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #609cff; color: #0c1930; font-size: 15px; }
+.source-link { color: #a4adbb; font-size: 13px; }
+.source-link:hover, footer a:hover { color: white; }
+
+.intro { padding: 58px 0 30px; text-align: center; }
+.eyebrow { font: 500 10px Consolas, "Courier New", monospace; letter-spacing: .19em; color: #7aaeff; margin: 0 0 14px; }
+h1 { font: 800 clamp(38px, 6vw, 58px)/1.04 "Segoe UI", Arial, sans-serif; letter-spacing: -.06em; margin: 0; color: #f5f7fb; }
+.lede { color: #9da6b6; max-width: 530px; margin: 17px auto 0; font-size: 14px; line-height: 1.65; }
+.mobile-break { display: none; }
+
+.workspace { width: min(100%, 590px); margin: 0 auto; border: 1px solid #29313e; background: rgba(19, 24, 34, .94); box-shadow: 0 20px 70px rgba(0,0,0,.24); }
+.toolbar { height: 59px; display: flex; justify-content: space-between; align-items: center; padding: 0 18px; border-bottom: 1px solid var(--line); }
+.mode-switch { height: 100%; display: flex; gap: 20px; }
+.mode-button { position: relative; border: 0; color: #828b9b; background: transparent; padding: 0 2px; font: 11px Consolas, "Courier New", monospace; cursor: pointer; }
+.mode-button span { font: 500 12px "Segoe UI", Arial, sans-serif; margin-left: 5px; }
+.mode-button.active { color: #e8edf5; }
+.mode-button.active:after { content: ""; height: 2px; background: #73aaff; position: absolute; bottom: -1px; left: 0; right: 0; }
+.clear-button { background: transparent; color: #aab2bf; border: 1px solid #343c49; border-radius: 5px; font-size: 11px; padding: 6px 9px; cursor: pointer; }
+kbd { color: #768092; font: 10px Consolas, "Courier New", monospace; border: 1px solid #38404d; border-radius: 3px; padding: 1px 4px; margin-left: 7px; }
+.clear-button:hover { border-color: #69788c; color: white; }
+
+.canvas-wrap { width: 100%; aspect-ratio: 1; padding: clamp(14px, 4vw, 28px); background-image: linear-gradient(rgba(255,255,255,.012) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.012) 1px, transparent 1px); background-size: 25px 25px; }
+canvas { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+.workspace-footer { min-height: 46px; border-top: 1px solid var(--line); padding: 0 18px; display: flex; align-items: center; justify-content: space-between; }
+.status { color: #a8b1c0; font-size: 11px; margin: 0; }
+.grid-count { color: #788293; font: 10px Consolas, "Courier New", monospace; }
+.live-dot { display: inline-block; width: 6px; height: 6px; margin-right: 5px; background: #657185; border-radius: 50%; }
+
+.instructions { width: min(100%, 590px); margin: 17px auto 0; border: 1px solid #29313e; padding: 15px 18px; display: flex; gap: 13px; align-items: flex-start; background: rgba(19,24,34,.5); }
+.instruction-icon { border: 1px solid #3a4657; color: #84b5ff; border-radius: 50%; width: 25px; min-width: 25px; height: 25px; display: grid; place-items: center; font-size: 13px; }
+.instructions h2 { font: 600 12px "Segoe UI", Arial, sans-serif; margin: 1px 0 5px; color: #dde4ee; }
+.instructions p { font-size: 11px; line-height: 1.6; color: #8993a3; margin: 0; }
+.key-hint { color: #76859b; font: 9px Consolas, "Courier New", monospace; white-space: nowrap; margin: 7px 0 0 auto; }
+
+footer { display: flex; justify-content: space-between; gap: 12px; color: #697282; font: 9px Consolas, "Courier New", monospace; padding: 29px 0 24px; }
+footer a { color: #98a2b1; }
+
+@media (max-width: 560px) {
+  .shell { padding: 0 15px; }
+  .topbar { height: 63px; }
+  .intro { padding: 42px 0 24px; }
+  .mobile-break { display: initial; }
+  .lede { max-width: 360px; font-size: 12px; }
+  .toolbar { padding: 0 12px; }
+  .workspace-footer { padding: 0 12px; }
+  .status { max-width: 65%; }
+  .instructions { padding: 13px; }
+  .key-hint { display: none; }
+  footer { flex-wrap: wrap; line-height: 1.5; }
+  footer span:nth-child(2) { order: 3; width: 100%; }
+}
