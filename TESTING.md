@@ -1,0 +1,80 @@
+# Testing Report
+
+## Environment
+
+- Workspace: `C:\Users\user\OneDrive\Desktop\Articulus`
+- Operating system: Windows
+- Visual Studio C++ toolchain: not found in the available shell PATH
+- `msbuild.exe`, `cl.exe`, and LLVM `clang++`/`clang-cl`: not detected
+- GLUT starter dependencies: copied with the project
+- Node.js: available
+
+The implementation and source structure were inspected, but the environment could not execute a Visual Studio build or launch the GLUT windows. No build success or runtime pass is claimed.
+
+## Source/build verification
+
+| Check | Result | Notes |
+|---|---|---|
+| Starter project copied into workspace | Passed | Solution and project remain in `Articulus` |
+| `Assignment.sln` and `.vcxproj` include new files | Passed, source-level | Project entries updated; Visual Studio build not executed |
+| Motion callback forwarding | Implemented | `glutMotionFunc` and `onMouseMotion` added |
+| Coordinate mapper and grid model | Implemented | Fixed 400 logical canvas; 400 grid points |
+| Rasterizer and fitter separation | Implemented | Focused source/header modules |
+| Optional ellipse | Not implemented | Mandatory problems prioritized |
+| Browser geometry unit tests | Passed | `npm --prefix web test`; 6 tests passed |
+
+## Problem 1 manual tests
+
+| Test | Actual outcome | Required manual result |
+|---|---|---|
+| Launch, 400 gray points | Not executed: no C++ build toolchain/GLUT window available | Could not run in this environment |
+| Small circle | Could not run | Launch with `Assignment.exe 1` |
+| Large circle | Could not run | Launch with `Assignment.exe 1` |
+| Center between grid points | Could not run | Verify center is mouse exact, not snapped |
+| Circle passes between rows/columns | Could not run | Check selected circumference points |
+| Zero/near-zero radius | Could not run | Verify no crash and safe empty/small result |
+| Circle near edge | Could not run | Verify original circle remains visible |
+| Second circle | Could not run | Verify previous circles/blue points disappear on drag-down |
+| Resize and redraw | Could not run | Verify fixed logical grid remains aligned |
+| Inner/outer radii | Could not run | Verify inner <= outer and both use exact center |
+
+## Problem 2 manual tests
+
+| Test | Actual outcome | Required manual result |
+|---|---|---|
+| Launch, 400 gray points | Could not run | Launch with `Assignment.exe 2` |
+| Select/toggle point | Could not run | Click close to point |
+| Empty-space click | Could not run | No point should change |
+| G with no points | Could not run | Status: `No points selected.` |
+| G with fewer than four points | Could not run | Status should explain minimum geometry |
+| Approximately circular points | Could not run | Valid red fitted circle |
+| Collinear points | Could not run | Rejected without crash |
+| Repeated G | Could not run | Safe recomputation |
+| C clears | Could not run | All points gray and fit removed |
+| Lowercase g/c | Could not run | Same behavior as uppercase |
+| Resize | Could not run | Selection and fit alignment preserved |
+
+## Recommended Visual Studio verification command
+
+From a Visual Studio Developer Command Prompt:
+
+```bat
+msbuild Assignment.sln /t:Build /p:Configuration=Debug /p:Platform=Win32
+```
+
+Then launch each executable mode from the project output directory.
+
+## Browser automated results
+
+Command run: `npm --prefix web test`
+
+| Test | Result |
+|---|---|
+| 400 evenly-spaced unselected grid points | Passed |
+| Nearest-point hit test and empty-space rejection | Passed |
+| Circumference selection and inner/outer radius ordering | Passed |
+| Invalid radius handling | Passed |
+| Known-circle least-squares recovery | Passed |
+| Insufficient, duplicate, collinear, and non-finite fit input | Passed |
+
+These are geometry unit tests, not a substitute for native GUI or hosted-browser interaction testing.

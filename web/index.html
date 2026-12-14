@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Interactive circle rasterization and least-squares fitting on a 20 by 20 grid.">
+  <title>Articulus — Circle Geometry Lab</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Articulus home"><span class="brand-mark">A</span> Articulus</a>
+      <a class="source-link" href="https://github.com/Nithinreddy-G/articulus-circle" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">INTERACTIVE GEOMETRY</p>
+      <h1>Circles, drawn<br class="mobile-break"> by points.</h1>
+      <p class="lede">Explore how a discrete grid represents a circle — then see how selected points reveal their best-fit curve.</p>
+    </section>
+
+    <section class="workspace" aria-label="Circle geometry workspace">
+      <div class="toolbar">
+        <div class="mode-switch" role="tablist" aria-label="Problem mode">
+          <button id="mode-raster" class="mode-button active" role="tab" aria-selected="true">01 <span>Rasterize</span></button>
+          <button id="mode-fit" class="mode-button" role="tab" aria-selected="false">02 <span>Best fit</span></button>
+        </div>
+        <button id="clear" class="clear-button" type="button">Clear <kbd>C</kbd></button>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="geometry" aria-label="Interactive 20 by 20 point grid"></canvas>
+      </div>
+
+      <div class="workspace-footer">
+        <p id="status" class="status" role="status" aria-live="polite">Drag on the grid to draw a circle.</p>
+        <span class="grid-count"><span class="live-dot"></span> 400 grid points</span>
+      </div>
+    </section>
+
+    <section class="instructions" aria-live="polite">
+      <div class="instruction-icon" aria-hidden="true">↗</div>
+      <div>
+        <h2 id="instruction-title">Draw a circle</h2>
+        <p id="instruction-copy">Click and drag from any point to set the center and radius. Release to see the nearest grid points and their inner/outer circles.</p>
+      </div>
+      <div id="key-hint" class="key-hint">DRAG TO DRAW</div>
+    </section>
+
+    <footer>
+      <span>20 × 20 discrete grid</span>
+      <span>Built with C++ / OpenGL and vanilla JavaScript</span>
+      <a href="https://github.com/Nithinreddy-G/articulus-circle" target="_blank" rel="noreferrer">Project on GitHub ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
