@@ -7,13 +7,17 @@
 
 namespace {
 bool solveGaussian(double matrix[3][4], double solution[3]) {
-    const double tolerance = 1e-10;
+    double matrixScale = 0.0;
+    for (int row = 0; row < 3; ++row)
+        for (int column = 0; column < 3; ++column)
+            matrixScale = std::max(matrixScale, std::abs(matrix[row][column]));
+    const double pivotThreshold = 1e-10 * std::max(1.0, matrixScale);
     for (int column = 0; column < 3; ++column) {
         int pivot = column;
         for (int row = column + 1; row < 3; ++row)
             if (std::abs(matrix[row][column]) > std::abs(matrix[pivot][column]))
                 pivot = row;
-        if (std::abs(matrix[pivot][column]) < tolerance)
+        if (std::abs(matrix[pivot][column]) < pivotThreshold)
             return false;
         if (pivot != column)
             for (int k = column; k < 4; ++k)

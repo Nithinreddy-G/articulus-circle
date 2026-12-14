@@ -10,6 +10,7 @@
 - Node.js: available
 
 The implementation and source structure were inspected, but the environment could not execute a Visual Studio build or launch the GLUT windows. No build success or runtime pass is claimed.
+The browser demo is live at https://nithinreddy-g.github.io/articulus-circle/ and was exercised in the integrated browser.
 
 ## Source/build verification
 
@@ -78,3 +79,13 @@ Command run: `npm --prefix web test`
 | Insufficient, duplicate, collinear, and non-finite fit input | Passed |
 
 These are geometry unit tests, not a substitute for native GUI or hosted-browser interaction testing.
+
+## Hosted browser interaction checks
+
+| Test | Result | Actual outcome |
+|---|---|---|
+| Load hosted page and show initial grid | Passed | Page title and interactive canvas loaded; UI reports 400 grid points |
+| Rasterize by dragging | Passed | Drag/release selected 16 circumference points and rendered the circle layers |
+| Select four points and press lowercase `g` | Passed | Status displayed `Valid least-squares circle.` |
+
+Screenshots of the hosted browser results were captured during verification. Native Visual Studio screenshots remain unavailable because the C++ project could not be built/launched in this environment.

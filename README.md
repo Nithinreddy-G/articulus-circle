@@ -77,7 +77,7 @@ The fitter uses the algebraic circle equation:
 u^2 + v^2 + A*u + B*v + C = 0
 ```
 
-Coordinates are shifted by the centroid to improve numerical conditioning. The least-squares normal equations are solved as a 3 by 3 system with Gaussian elimination and partial pivoting. A pivot smaller than `1e-10` is treated as singular or ill-conditioned.
+Coordinates are shifted by the centroid to improve numerical conditioning. The least-squares normal equations are solved as a 3 by 3 system with Gaussian elimination and partial pivoting. A pivot smaller than `1e-10` times the largest normal-matrix coefficient is treated as singular or ill-conditioned.
 
 The center is returned as `(centroidX - A/2, centroidY - B/2)`, and the radius is `sqrt((A^2 + B^2)/4 - C)`.
 

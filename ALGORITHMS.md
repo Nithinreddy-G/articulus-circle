@@ -50,7 +50,7 @@ sum(u*v) A + sum(v^2) B + sum(v) C = -sum(v*r2)
 sum(u) A   + sum(v)   B + sum(1) C = -sum(r2)
 ```
 
-Gaussian elimination uses partial pivoting and swaps the row with the largest absolute pivot. The implementation rejects absolute pivots below `1e-10`. Then:
+Gaussian elimination uses partial pivoting and swaps the row with the largest absolute pivot. It rejects pivots below `1e-10` times the largest coefficient in the normal matrix. Then:
 
 ```text
 centerX = centroidX - A/2
