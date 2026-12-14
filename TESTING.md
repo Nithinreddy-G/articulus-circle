@@ -87,5 +87,7 @@ These are geometry unit tests, not a substitute for native GUI or hosted-browser
 | Load hosted page and show initial grid | Passed | Page title and interactive canvas loaded; UI reports 400 grid points |
 | Rasterize by dragging | Passed | Drag/release selected 16 circumference points and rendered the circle layers |
 | Select four points and press lowercase `g` | Passed | Status displayed `Valid least-squares circle.` |
+| Clear fit and reject empty-space click | Passed | `C` cleared selection; an empty click did not select a point |
+| Resize browser to a narrow viewport and select | Passed | At 390 px viewport width, grid-point selection and empty-space rejection remained aligned |
 
 Screenshots of the hosted browser results were captured during verification. Native Visual Studio screenshots remain unavailable because the C++ project could not be built/launched in this environment.
