@@ -10,7 +10,7 @@
 - Node.js: available
 
 The implementation and source structure were inspected, but the environment could not execute a Visual Studio build or launch the GLUT windows. No build success or runtime pass is claimed.
-The browser demo is live at https://nithinreddy-g.github.io/articulus-circle/ and was exercised in the integrated browser.
+The browser demo is live at https://nithinreddy-g.github.io/articulus-circle/ and was exercised in the integrated browser. Source: https://github.com/Nithinreddy-G/articulus-circle.
 
 ## Source/build verification
 

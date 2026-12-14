@@ -9,7 +9,7 @@ This Visual Studio C++/OpenGL/GLUT project implements the two mandatory Articulu
 
 The optional ellipse implementation is not included.
 
-The repository also includes a dependency-free browser version of both problems in `web/`. After deployment, open the live interactive demo at [Articulus Circle Geometry Lab](https://nithinreddy-g.github.io/articulus-circle/).
+The repository also includes a dependency-free browser version of both problems in `web/`. Browse the [public GitHub repository](https://github.com/Nithinreddy-G/articulus-circle) or open the live [Articulus Circle Geometry Lab](https://nithinreddy-g.github.io/articulus-circle/).
 
 ## Requirements
 
